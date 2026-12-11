@@ -33,17 +33,162 @@ function toInches(v,u){v=Number(v)||0;return u==='inch'?v:u==='ft'?v*12:u==='m'?
 function spacingFeet(v,u){v=Number(v)||0;return u==='ft'?v:u==='inch'?v/12:u==='cm'?v/30.48:v/304.8}
 const kgPerFt={8:.12,10:.18,12:.27,16:.48,20:.75};
 function n(id){return Number($(id).value)||0}function fmt(x,d=2){return Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0})}
-function calculate(){let L=toFeet(n('length'),$('lengthUnit').value),W=toFeet(n('width'),$('widthUnit').value),H=toFeet(n('height'),$('heightUnit').value),qty=Math.max(1,n('itemCount'));if(!(L>0&&W>0&&H>0)){toast('দৈর্ঘ্য, প্রস্থ ও উচ্চতা পূরণ করুন');return}
-let volume=L*W*H*qty;let type=current[0];let area=0,displayVolume=volume,unit= $('lengthUnit').value==='m'?'m³':'ঘনফুট';
-if(type==='plaster'){area=2*(L+W)*H*qty;displayVolume=area*(0.5/12);unit=$('lengthUnit').value==='m'?'m³':'ঘনফুট';}
-if(type==='masonry'){/* wall volume uses entered length x thickness x height */}
-const dry=displayVolume*1.54,cr=n('cementRatio'),sr=n('sandRatio'),ar=n('aggregateRatio'),sum=cr+sr+ar;if(sum<=0||cr<=0||sr<0||ar<0){toast('সিমেন্ট, বালু ও কংক্রিটের রেশিও পূরণ করুন');return}
-let cementBags=(dry*(cr/sum))/1.25,sandCft=dry*(sr/sum),aggCft=dry*(ar/sum);let cementBagsOut=cementBags;let metric=$('lengthUnit').value==='m';if(metric){sandCft/=35.3147;aggCft/=35.3147;}
-let dia=n('mainDia'),pieces=n('mainPieces'),axis=(type==='column'?H:L),barLen=axis;let mainSp=spacingFeet(n('mainSpacing'),$('mainSpacingUnit').value);if(pieces===0&&mainSp>0){let across=(type==='column'?W:L);pieces=Math.floor(across/mainSp)+1;}if(barLen>39.5)barLen+=2.5;let mainKg=pieces*barLen*kgPerFt[dia];let ringHtml='',ringKg=0,ringCount=0,ringLenFt=0,eachRingKg=0;
-if(ringPages.includes(type)){let wi=toInches(n('width'),$('widthUnit').value),hi=toInches(n('height'),$('heightUnit').value),insideW=wi-3,insideH=hi-3;if(insideW<=0||insideH<=0){toast('রিংয়ের মাপের জন্য প্রস্থ ও উচ্চতা ৩ ইঞ্চির বেশি হতে হবে');return}let spacing=spacingFeet(n('ringSpacing'),$('ringSpacingUnit').value);if(spacing<=0){toast('রিংয়ের স্পেসিং লিখুন');return}let axisFt=type==='column'?H:L;ringCount=Math.floor(axisFt/spacing)+1;ringLenFt=(2*(insideW+insideH)+2)/12;eachRingKg=ringLenFt*kgPerFt[n('ringDia')];ringKg=ringCount*eachRingKg;ringHtml=`<div class="metric"><span>রিংয়ের মাপ</span><strong>${fmt(insideW)}″ × ${fmt(insideH)}″</strong></div><div class="metric"><span>প্রতি রিংয়ের দৈর্ঘ্য (হুকসহ)</span><strong>${fmt(ringLenFt*12)} ইঞ্চি</strong></div><div class="metric"><span>মোট রিং সংখ্যা</span><strong>${fmt(ringCount,0)} টি</strong></div><div class="metric"><span>প্রতি রিংয়ের ওজন</span><strong>${fmt(eachRingKg)} কেজি</strong></div>`}
-let totalSteel=mainKg+ringKg;let result=`<h3>হিসাবের ফলাফল — ${current[1]}</h3><div class="result-grid"><div class="metric"><span>সিমেন্ট</span><strong>${fmt(cementBagsOut)} ব্যাগ</strong></div><div class="metric"><span>বালু</span><strong>${fmt(sandCft)} ${metric?'m³':'ঘনফুট'}</strong></div><div class="metric"><span>কংক্রিট / খোয়া</span><strong>${fmt(aggCft)} ${metric?'m³':'ঘনফুট'}</strong></div><div class="metric"><span>কাজের আয়তন</span><strong>${fmt(metric?volume/35.3147:volume)} ${unit}</strong></div><div class="metric"><span>মূল রডের ওজন</span><strong>${fmt(mainKg)} কেজি</strong></div>${ringHtml}<div class="metric"><span>মোট রড + রিং</span><strong>${fmt(totalSteel)} কেজি</strong></div></div><p class="small-help" style="margin-top:10px">শুকনা মসলার গুণক ১.৫৪ এবং প্রতি সিমেন্ট ব্যাগের আয়তন ১.২৫ ঘনফুট ধরে হিসাব করা হয়েছে।</p><button class="btn primary" style="width:100%;margin-top:10px" onclick="saveCurrent('${current[1]}','${fmt(cementBagsOut)} ব্যাগ সিমেন্ট, ${fmt(sandCft)} ${metric?'m³':'ঘনফুট'} বালু, ${fmt(aggCft)} ${metric?'m³':'ঘনফুট'} কংক্রিট, ${fmt(totalSteel)} কেজি রড')">এই হিসাব সংরক্ষণ করুন</button>`;
-$('result').innerHTML=result;$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+function calculate(){
+let L=toFeet(n('length'),$('lengthUnit').value);
+let W=toFeet(n('width'),$('widthUnit').value);
+let H=toFeet(n('height'),$('heightUnit').value);
+let qty=Math.max(1,n('itemCount'));
+if(!(L>0&&W>0&&H>0)){
+toast('দৈর্ঘ্য, প্রস্থ ও উচ্চতা পূরণ করুন');return;
 }
+
+let volume=L*W*H*qty;
+let type=current[0],area=0,displayVolume=volume;
+let unit=$('lengthUnit').value==='m'?'m³':'ঘনফুট';
+
+if(type==='plaster'){
+area=2*(L+W)*H*qty;
+displayVolume=area*(0.5/12);
+unit=$('lengthUnit').value==='m'?'m³':'ঘনফুট';
+}
+
+const dry=displayVolume*1.54;
+const cr=n('cementRatio'),sr=n('sandRatio'),ar=n('aggregateRatio');
+const sum=cr+sr+ar;
+
+if(sum<=0||cr<=0||sr<0||ar<0){
+toast('সিমেন্ট, বালু ও কংক্রিটের রেশিও পূরণ করুন');return;
+}
+
+let cementBags=(dry*(cr/sum))/1.25;
+let sandCft=dry*(sr/sum);
+let aggCft=dry*(ar/sum);
+let metric=$('lengthUnit').value==='m';
+
+if(metric){
+sandCft/=35.3147;
+aggCft/=35.3147;
+}
+
+let dia=n('mainDia');
+let pieces=n('mainPieces');
+let mainSp=spacingFeet(n('mainSpacing'),$('mainSpacingUnit').value);
+let mainKg=0;
+let barDetails='';
+
+if(type==='footing'||type==='slab'){
+if(mainSp<=0){
+toast('রডের স্পেসিং লিখুন');return;
+}
+
+let barsAlongLength=Math.ceil(W/mainSp)+1;
+let barsAlongWidth=Math.ceil(L/mainSp)+1;
+
+let lengthBar=L>39.5?L+2.5:L;
+let widthBar=W>39.5?W+2.5:W;
+
+let lengthKg=barsAlongLength*lengthBar*kgPerFt[dia]*qty;
+let widthKg=barsAlongWidth*widthBar*kgPerFt[dia]*qty;
+
+mainKg=lengthKg+widthKg;
+
+barDetails=`
+<div class="metric">
+<span>দৈর্ঘ্য বরাবর রড</span>
+<strong>${fmt(barsAlongLength*qty,0)} পিস</strong>
+</div>
+<div class="metric">
+<span>প্রস্থ বরাবর রড</span>
+<strong>${fmt(barsAlongWidth*qty,0)} পিস</strong>
+</div>`;
+}else{
+let axis=type==='column'?H:L;
+let barLen=axis;
+
+if(pieces===0&&mainSp>0){
+let across=(type==='column'?W:L);
+pieces=Math.ceil(across/mainSp)+1;
+}
+
+if(barLen>39.5)barLen+=2.5;
+mainKg=pieces*barLen*kgPerFt[dia]*qty;
+barDetails=`
+<div class="metric">
+<span>মূল রডের পিস</span>
+<strong>${fmt(pieces*qty,0)} পিস</strong>
+</div>`;
+}
+
+let ringHtml='',ringKg=0,ringCount=0;
+let ringLenFt=0,eachRingKg=0;
+
+if(ringPages.includes(type)){
+let wi=toInches(n('width'),$('widthUnit').value);
+let hi=toInches(n('height'),$('heightUnit').value);
+let insideW=wi-3,insideH=hi-3;
+
+if(insideW<=0||insideH<=0){
+toast('রিংয়ের মাপের জন্য প্রস্থ ও উচ্চতা ৩ ইঞ্চির বেশি হতে হবে');return;
+}
+
+let spacing=spacingFeet(n('ringSpacing'),$('ringSpacingUnit').value);
+if(spacing<=0){
+toast('রিংয়ের স্পেসিং লিখুন');return;
+}
+
+let axisFt=type==='column'?H:L;
+ringCount=(Math.ceil(axisFt/spacing)+1)*qty;
+
+ringLenFt=(2*(insideW+insideH)+2)/12;
+eachRingKg=ringLenFt*kgPerFt[n('ringDia')];
+ringKg=ringCount*eachRingKg;
+
+ringHtml=`
+<div class="metric">
+<span>রিংয়ের মাপ</span>
+<strong>${fmt(insideW)}″ × ${fmt(insideH)}″</strong>
+</div>
+<div class="metric">
+<span>প্রতি রিংয়ের দৈর্ঘ্য (হুকসহ)</span>
+<strong>${fmt(ringLenFt*12)} ইঞ্চি</strong>
+</div>
+<div class="metric">
+<span>মোট রিং সংখ্যা</span>
+<strong>${fmt(ringCount,0)} টি</strong>
+</div>
+<div class="metric">
+<span>প্রতি রিংয়ের ওজন</span>
+<strong>${fmt(eachRingKg)} কেজি</strong>
+</div>
+<div class="metric">
+<span>সব রিংয়ের মোট ওজন</span>
+<strong>${fmt(ringKg)} কেজি</strong>
+</div>`;
+}
+
+let totalSteel=mainKg+ringKg;
+
+let result=`
+<h3>হিসাবের ফলাফল — ${current[1]}</h3>
+<div class="result-grid">
+<div class="metric"><span>সিমেন্ট</span><strong>${fmt(cementBags)} ব্যাগ</strong></div>
+<div class="metric"><span>বালু</span><strong>${fmt(sandCft)} ${metric?'m³':'ঘনফুট'}</strong></div>
+<div class="metric"><span>কংক্রিট / খোয়া</span><strong>${fmt(aggCft)} ${metric?'m³':'ঘনফুট'}</strong></div>
+<div class="metric"><span>কাজের আয়তন</span><strong>${fmt(metric?volume/35.3147:volume)} ${unit}</strong></div>
+${barDetails}
+<div class="metric"><span>মূল রডের ওজন</span><strong>${fmt(mainKg)} কেজি</strong></div>
+${ringHtml}
+<div class="metric"><span>মোট রড + রিং</span><strong>${fmt(totalSteel)} কেজি</strong></div>
+</div>
+<p class="small-help" style="margin-top:10px">শুকনা মসলার গুণক ১.৫৪ এবং প্রতি সিমেন্ট ব্যাগের আয়তন ১.২৫ ঘনফুট ধরে হিসাব করা হয়েছে।</p>
+<button class="btn primary" style="width:100%;margin-top:10px" onclick="saveCurrent('${current[1]}','${fmt(cementBags)} ব্যাগ সিমেন্ট, ${fmt(sandCft)} ${metric?'m³':'ঘনফুট'} বালু, ${fmt(aggCft)} ${metric?'m³':'ঘনফুট'} কংক্রিট, ${fmt(totalSteel)} কেজি রড')">এই হিসাব সংরক্ষণ করুন</button>`;
+
+$('result').innerHTML=result;
+$('result').classList.remove('hidden');
+$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  
 function resetForm(){['length','width','height','mainPieces'].forEach(id=>$(id).value='');$('itemCount').value=1;$('mainDia').selectedIndex=0;$('mainSpacing').value='';$('ringSpacing').value='';$('ringDia').selectedIndex=0;$('cementRatio').value='';$('sandRatio').value='';$('aggregateRatio').value='';$('result').classList.add('hidden');$('result').innerHTML='';}
 function saveCurrent(name,summary){let h=JSON.parse(localStorage.getItem('bah_history')||'[]');h.unshift({name,summary,date:new Date().toLocaleString('bn-BD')});localStorage.setItem('bah_history',JSON.stringify(h.slice(0,30)));renderHistory();toast('হিসাব সংরক্ষণ হয়েছে')}
 function renderHistory(){let h=JSON.parse(localStorage.getItem('bah_history')||'[]');$('history').innerHTML=h.length?h.map((x,i)=>`<div class="history-item"><b>${x.name}</b> · ${x.date}<br>${x.summary}</div>`).join(''):'এখনো কোনো হিসাব সংরক্ষণ করা হয়নি।'}
