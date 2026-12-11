@@ -25,7 +25,27 @@ const pages=[['footing','ফুটিং','🧱'],['column','কলাম','🏗
 const ringPages=['column','grade','roofbeam'];let current=null;
 const $=id=>document.getElementById(id);const unitOptions='<option value="ft">ফুট</option><option value="inch">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option>';
 function init(){ $('menu').innerHTML=pages.map(p=>`<button class="page-card" onclick="openPage('${p[0]}')"><span class="page-icon">${p[2]}</span><span>${p[1]}</span><span class="card-note">হিসাব খুলুন →</span></button>`).join('');renderHistory();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}
-function openPage(id){current=pages.find(p=>p[0]===id);$('home').classList.add('hidden');$('work').classList.remove('hidden');$('workTitle').textContent=current[1]+' হিসাব';$('countLabel').textContent=current[1]+' সংখ্যা';$('ringPanel').classList.toggle('hidden',!ringPages.includes(id));buildDimensions();resetForm();window.scrollTo(0,0)}
+
+function openPage(id){
+current=pages.find(p=>p[0]===id);
+$('home').classList.add('hidden');
+$('work').classList.remove('hidden');
+$('workTitle').textContent=current[1]+' হিসাব';
+$('countLabel').textContent=current[1]+' সংখ্যা';
+
+$('ringPanel').classList.toggle('hidden',!ringPages.includes(id));
+
+let hideRebar = ['masonry','plaster'].includes(id);
+document.querySelector('#mainDia').closest('.field').classList.toggle('hidden',hideRebar);
+document.querySelector('#mainPieces').closest('.field').classList.toggle('hidden',hideRebar);
+document.querySelector('#mainSpacing').closest('.field').classList.toggle('hidden',hideRebar);
+document.querySelector('#mainDia').closest('.field-grid').nextElementSibling.classList.toggle('hidden',hideRebar);
+
+buildDimensions();
+resetForm();
+window.scrollTo(0,0);
+}
+
 function buildDimensions(){const dims=[['length','দৈর্ঘ্য'],['width','প্রস্থ'],['height','উচ্চতা']];$('dimensionFields').innerHTML=dims.map(([id,label])=>`<div class="field"><label>${label}</label><div class="input-unit"><input id="${id}" type="number" min="0" step="any" placeholder="${label} লিখুন"><select id="${id}Unit">${unitOptions}</select></div></div>`).join('')}
 function goHome(){$('work').classList.add('hidden');$('home').classList.remove('hidden');renderHistory();window.scrollTo(0,0)}
 function toFeet(v,u){v=Number(v)||0;return u==='ft'?v:u==='inch'?v/12:u==='m'?v*3.280839895:v/304.8}
