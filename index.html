@@ -82,7 +82,7 @@ function calculate(){
   let lengthBar=L>39.5?L+2.5:L,widthBar=W>39.5?W+2.5:W;
   mainKg=(alongLength*lengthBar+alongWidth*widthBar)*kgPerFt[dia];
  }else{
-  let axis=(type==='column'?H:L),barLen=axis>39.5?axis+2.5:axis;
+  let axis=L,barLen=axis>39.5?axis+2.5:axis;
   let totalPieces=pieces*qty;
   mainKg=totalPieces*barLen*kgPerFt[dia];
   if(type==='column'||type==='grade'||type==='roofbeam')pieces=totalPieces;
@@ -93,8 +93,8 @@ function calculate(){
   if(insideW<=0||insideH<=0){toast('রিংয়ের মাপের জন্য প্রস্থ ও উচ্চতা ৩ ইঞ্চির বেশি হতে হবে');return}
   let spacing=spacingFeet(n('ringSpacing'),$('ringSpacingUnit').value);
   if(spacing<=0){toast('রিংয়ের স্পেসিং লিখুন');return}
-  let axisFt=type==='column'?H:L;
-  ringCount=Math.ceil(axisFt/spacing)*qty;
+  let axisFt=L;
+ringCount=(Math.ceil(axisFt/spacing)+1)*qty;
   ringLenFt=(2*(insideW+insideH)+2)/12;
   eachRingKg=ringLenFt*kgPerFt[n('ringDia')];ringKg=ringCount*eachRingKg;
   ringHtml=`<div class="metric"><span>রিংয়ের মাপ</span><strong>${fmt(insideW)}″ × ${fmt(insideH)}″</strong></div><div class="metric"><span>প্রতি রিংয়ের দৈর্ঘ্য (হুকসহ)</span><strong>${fmt(ringLenFt*12)} ইঞ্চি</strong></div><div class="metric"><span>মোট রিং সংখ্যা</span><strong>${fmt(ringCount,0)} টি</strong></div><div class="metric"><span>প্রতি রিংয়ের ওজন</span><strong>${fmt(eachRingKg)} কেজি</strong></div>`;
