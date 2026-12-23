@@ -79,15 +79,15 @@ function calculate(){
   pieces=alongLength+alongWidth;$('mainPieces').value=pieces;
   let lengthBar=L>39.5?L+2.5:L,widthBar=W>39.5?W+2.5:W;
   mainKg=(alongLength*lengthBar+alongWidth*widthBar)*kgPerFt[dia];
-  if(type==='slab'){
-   // স্বয়ংক্রিয় আনুমানিক L/4 টপ রড: দুই প্রান্তের L/4 মিলিয়ে প্রতিটি দিকের স্প্যানের অর্ধেক দৈর্ঘ্য
-   topRodKg=(alongLength*(L/2)+alongWidth*(W/2))*kgPerFt[dia];
-  }
  }else if(['slab','stairs'].includes(type)&&mainSp>0){
   let alongLength=(Math.ceil(W/mainSp)+1)*qty,alongWidth=(Math.ceil(L/mainSp)+1)*qty;
   pieces=alongLength+alongWidth;$('mainPieces').value=pieces;
   let lengthBar=L>39.5?L+2.5:L,widthBar=W>39.5?W+2.5:W;
   mainKg=(alongLength*lengthBar+alongWidth*widthBar)*kgPerFt[dia];
+  if(type==='slab'){
+   // দুই প্রান্তের L/4 মিলিয়ে প্রতিটি দিকের স্প্যানের অর্ধেক দৈর্ঘ্য ধরে আনুমানিক টপ রড
+   topRodKg=(alongLength*(L/2)+alongWidth*(W/2))*kgPerFt[dia];
+  }
  }else{
   let axis=L,barLen=axis>39.5?axis+2.5:axis;
   let totalPieces=pieces*qty;
