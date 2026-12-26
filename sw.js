@@ -1,5 +1,5 @@
 
-const CACHE = 'building-all-hisab-v11';
+const CACHE = 'building-all-hisab-v12';
 
 const FILES = [
   './',
