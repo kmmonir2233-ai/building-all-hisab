@@ -43,13 +43,13 @@
   <div class="bah-calc-head"><span>🧮 ক্যালকুলেটর</span><button class="bah-calc-close" id="bahCalcClose" type="button">×</button></div>
   <input id="bahCalcDisplay" type="text" value="0" readonly aria-label="হিসাবের ফলাফল">
   <div class="bah-calc-grid">
-   <button class="fn" data-calc="√">√</button><button class="fn" data-calc="x²">x²</button><button class="fn" data-calc="π">π</button><button class="fn" data-calc="%">%</button>
-   <button class="clear" data-calc="AC">AC</button><button class="clear" data-calc="C">C</button><button class="clear" data-calc="DEL">DEL</button><button class="op" data-calc="÷">÷</button>
-   <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="op" data-calc="×">×</button>
-   <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="op" data-calc="−">−</button>
-   <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="op" data-calc="+">+</button>
-   <button data-calc="00">00</button><button data-calc="0">0</button><button data-calc=".">.</button><button class="eq" data-calc="=">=</button>
-   <button data-calc="000">000</button><button data-calc="(">(</button><button data-calc=")">)</button><button class="op" data-calc="/">/</button>
+   <button type="button" class="fn" data-calc="√">√</button><button type="button" class="fn" data-calc="x²">x²</button><button type="button" class="fn" data-calc="π">π</button><button type="button" class="fn" data-calc="%">%</button>
+   <button type="button" class="clear" data-calc="AC">AC</button><button type="button" class="clear" data-calc="C">C</button><button type="button" class="clear" data-calc="DEL">DEL</button><button type="button" class="op" data-calc="÷">÷</button>
+   <button type="button" data-calc="7">7</button><button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button><button type="button" class="op" data-calc="×">×</button>
+   <button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button><button type="button" class="op" data-calc="−">−</button>
+   <button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" class="op" data-calc="+">+</button>
+   <button type="button" data-calc="00">00</button><button type="button" data-calc="0">0</button><button type="button" data-calc=".">.</button><button type="button" class="eq" data-calc="=">=</button>
+   <button type="button" data-calc="000">000</button><button type="button" data-calc="(">(</button><button type="button" data-calc=")">)</button><button type="button" class="op" data-calc="/">/</button>
   </div>
  </div>
 </div>
@@ -60,7 +60,7 @@
 const pages=[['footing','ফুটিং','🧱'],['column','কলাম','🏗️'],['grade','গ্রেড বিম','▰'],['roofbeam','রুফ বিম','▰'],['stairs','সিঁড়ি','🪜'],['slab','ছাদ','🏠'],['lintel','লিন্টার','🏛️'],['masonry','গাঁথুনি','🧱'],['plaster','প্লাস্টার','🪣'],['casting','ঢালাই','🏗️']];
 const ringPages=['column','grade','roofbeam'];let current=null,lastEstimate=null;
 const $=id=>document.getElementById(id);const unitOptions='<option value="ft">ফুট</option><option value="inch">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option>';
-function init(){ $('menu').innerHTML=pages.map(p=>`<button class="page-card" onclick="openPage('${p[0]}')"><span class="page-icon">${p[2]}</span><span>${p[1]}</span><span class="card-note">হিসাব খুলুন →</span></button>`).join('');renderHistory();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+function init(){ $('menu').innerHTML=pages.map(p=>`<button type="button" class="page-card" onclick="openPage('${p[0]}')"><span class="page-icon">${p[2]}</span><span>${p[1]}</span><span class="card-note">হিসাব খুলুন →</span></button>`).join('');renderHistory();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 function openPage(id){current=pages.find(p=>p[0]===id);$('home').classList.add('hidden');$('totals').classList.add('hidden');$('work').classList.remove('hidden');$('workTitle').textContent=current[1]+' হিসাব';$('countLabel').textContent=current[1]+' সংখ্যা';$('rodPanel').classList.toggle('hidden',['masonry','plaster','casting'].includes(id));$('ringPanel').classList.toggle('hidden',!ringPages.includes(id));$('mainSpacingField').classList.toggle('hidden',!['footing','slab','stairs'].includes(id));buildDimensions();$('aggregateField').classList.toggle('hidden',['plaster','masonry'].includes(id));resetForm();window.scrollTo(0,0)}
 function buildDimensions(){
  let dims;
@@ -144,7 +144,7 @@ function calculate(){
  let totalSteel=mainKg+ringKg+topRodKg,steelMetrics=(type==='plaster'||type==='masonry'||type==='casting')?'':`<div class="metric"><span>মূল রডের মোট পিস</span><strong>${fmt(pieces,0)} টি</strong></div><div class="metric"><span>মূল রডের ওজন</span><strong>${fmt(mainKg)} কেজি</strong></div>${type==='slab'?`<div class="metric"><span>স্বয়ংক্রিয় L/4 টপ রডের ওজন (আনুমানিক)</span><strong>${fmt(topRodKg)} কেজি</strong></div><div class="metric"><span>মূল রড + টপ রড</span><strong>${fmt(totalSteel)} কেজি</strong></div>`:''}${ringHtml}${ringPages.includes(type)?`<div class="metric"><span>মোট রড + রিং</span><strong>${fmt(totalSteel)} কেজি</strong></div>`:''}`;
  let rods={8:0,10:0,12:0,16:0,20:0};if(!['masonry','plaster','casting'].includes(type)){rods[dia]=mainKg+topRodKg;if(ringPages.includes(type))rods[n('ringDia')]=(rods[n('ringDia')]||0)+ringKg;}
  lastEstimate={bricks:type==='masonry'?brickCount:0,cementBags,sandCft:metric?sandCft*35.3147:sandCft,concreteCft:metric?aggCft*35.3147:aggCft,rods};
- let result=`<h3>হিসাবের ফলাফল — ${current[1]}</h3><div class="result-grid"><div class="metric"><span>সিমেন্ট</span><strong>${fmt(cementBags)} ব্যাগ</strong></div><div class="metric"><span>বালু</span><strong>${fmt(sandCft)} ${metric?'m³':'ঘনফুট'}</strong></div>${twoPart?'':`<div class="metric"><span>কংক্রিট / খোয়া</span><strong>${fmt(aggCft)} ${metric?'m³':'ঘনফুট'}</strong></div>`}<div class="metric"><span>কাজের আয়তন</span><strong>${fmt(metric?volume/35.3147:volume)} ${unit}</strong></div>${type==='masonry'?`<div class="metric"><span>আনুমানিক ইট</span><strong>${fmt(brickCount,0)} টি</strong></div>`:''}${steelMetrics}</div><p class="small-help" style="margin-top:10px">শুকনা মসলার গুণক ${dryFactor} এবং প্রতি সিমেন্ট ব্যাগের আয়তন ১.২৫ ঘনফুট ধরে হিসাব করা হয়েছে। গাঁথুনির ইটের হিসাব ১০×৫×৩ ইঞ্চি মডিউল ধরে আনুমানিক।</p><button class="btn primary" style="width:100%;margin-top:10px" onclick="saveCurrent('${current[1]}')">এই হিসাব সংরক্ষণ করুন</button>`;
+ let result=`<h3>হিসাবের ফলাফল — ${current[1]}</h3><div class="result-grid"><div class="metric"><span>সিমেন্ট</span><strong>${fmt(cementBags)} ব্যাগ</strong></div><div class="metric"><span>বালু</span><strong>${fmt(sandCft)} ${metric?'m³':'ঘনফুট'}</strong></div>${twoPart?'':`<div class="metric"><span>কংক্রিট / খোয়া</span><strong>${fmt(aggCft)} ${metric?'m³':'ঘনফুট'}</strong></div>`}<div class="metric"><span>কাজের আয়তন</span><strong>${fmt(metric?volume/35.3147:volume)} ${unit}</strong></div>${type==='masonry'?`<div class="metric"><span>আনুমানিক ইট</span><strong>${fmt(brickCount,0)} টি</strong></div>`:''}${steelMetrics}</div><p class="small-help" style="margin-top:10px">শুকনা মসলার গুণক ${dryFactor} এবং প্রতি সিমেন্ট ব্যাগের আয়তন ১.২৫ ঘনফুট ধরে হিসাব করা হয়েছে। গাঁথুনির ইটের হিসাব ১০×৫×৩ ইঞ্চি মডিউল ধরে আনুমানিক।</p><button type="button" class="btn primary" style="width:100%;margin-top:10px" onclick="saveCurrent('${current[1]}')">এই হিসাব সংরক্ষণ করুন</button>`;
  $('result').innerHTML=result;$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function resetForm(){['length','width','height','mainPieces'].forEach(id=>{if($(id))$(id).value='';});$('itemCount').value=1;$('mainDia').selectedIndex=0;$('mainSpacing').value='';$('ringSpacing').value='';$('ringDia').selectedIndex=0;$('cementRatio').value='';$('sandRatio').value='';$('aggregateRatio').value='';if($('plasterThickness'))$('plasterThickness').value='1';$('result').classList.add('hidden');$('result').innerHTML='';}
@@ -185,7 +185,7 @@ function toast(msg){let el=document.createElement('div');el.className='toast';el
   else expr+=k;
   paint();
  }
- document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>press(b.dataset.calc)));
+ document.querySelectorAll('#bahCalcModal [data-calc]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();press(b.dataset.calc)}));
  document.addEventListener('keydown',e=>{
   if(!modal.classList.contains('open'))return;
   if(e.key==='Escape'){close();return}
