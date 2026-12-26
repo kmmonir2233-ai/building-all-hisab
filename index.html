@@ -8,6 +8,23 @@
 :root{--green:#0b3b2e;--green2:#17634d;--gold:#e8b84c;--bg:#f2f6f3;--ink:#17352c;--muted:#64756e;--card:#fff;--line:#dce7e0;--red:#b93838;--shadow:0 8px 24px #123d2b12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app-header{background:linear-gradient(135deg,#062d24,#17634d);color:white;padding:14px 16px 20px;border-radius:0 0 24px 24px;box-shadow:var(--shadow)}.headrow{display:flex;align-items:center;gap:12px}.logo{width:76px;height:76px;border-radius:18px;object-fit:cover;border:2px solid var(--gold);background:#fff}.brand{font-size:22px;font-weight:900;line-height:1.25}.sub{font-size:12px;color:#e7d9ad;margin-top:4px}.maker{font-size:12px;margin-top:10px;color:#fff}.wrap{max-width:900px;margin:auto;padding:16px}.section-title{font-size:18px;font-weight:800;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.page-card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 12px;min-height:110px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-weight:800}.page-card:active,.btn:active{transform:scale(.98)}.page-icon{font-size:28px}.card-note{font-size:11px;color:var(--muted);font-weight:500}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}.page-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.page-title h2{margin:0;font-size:21px}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800}.home-btn{background:#eaf3ed;color:var(--green)}.primary{background:var(--green2);color:#fff}.secondary{background:#edf2ef;color:var(--ink)}.danger{background:#fff0f0;color:var(--red)}.field-grid{display:grid;grid-template-columns:1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:750}.input-unit{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:7px}.input-unit input,.input-unit select,.field input,.field select{width:100%;border:1px solid #cbd9d0;border-radius:10px;padding:11px;background:#fff;color:var(--ink);min-width:0}.small-help{font-size:11px;color:var(--muted);line-height:1.5}.subhead{font-weight:850;margin:4px 0 10px;color:var(--green2)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.result{border:2px solid #c8dfd0;background:#f4fbf6;border-radius:16px;padding:14px;margin-top:14px}.result h3{margin:0 0 10px;color:var(--green);font-size:18px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#fff;border:1px solid #dce9e0;border-radius:12px;padding:10px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:17px;display:block;margin-top:3px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted)}.hidden{display:none!important}.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item:last-child{border:0}.footer{text-align:center;color:#65766d;font-size:12px;line-height:1.8;padding:18px 8px 28px}.footer strong{color:var(--green)}.tag{display:inline-block;background:#eaf4ed;color:#17634d;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}.notice{font-size:12px;color:#765d21;background:#fff8e7;border:1px solid #f1dfad;padding:10px;border-radius:12px;line-height:1.6}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d30;color:#fff;padding:10px 16px;border-radius:30px;font-size:13px;box-shadow:var(--shadow);z-index:10}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:22px}.logo{width:90px;height:90px}}
+
+/* Popup calculator */
+#bahCalcLaunch{position:fixed;right:18px;bottom:22px;z-index:30;border:2px solid #e8b84c;border-radius:50%;width:62px;height:62px;background:linear-gradient(145deg,#17634d,#0b3b2e);color:#fff;font-size:27px;box-shadow:0 8px 24px #082d2470}
+#bahCalcModal{position:fixed;inset:0;z-index:1000;background:#071d18a8;display:none;align-items:center;justify-content:center;padding:14px}
+#bahCalcModal.open{display:flex}
+.bah-calc{width:min(390px,100%);background:#f4f7f5;border:2px solid #e8b84c;border-radius:24px;padding:16px;box-shadow:0 20px 60px #0006}
+.bah-calc-head{display:flex;align-items:center;justify-content:space-between;color:#0b3b2e;font-weight:900;font-size:18px;margin-bottom:12px}
+.bah-calc-close{border:0;border-radius:10px;background:#e4ece7;color:#17352c;padding:7px 12px;font-size:20px}
+#bahCalcDisplay{width:100%;height:68px;border:1px solid #cbd9d0;border-radius:14px;background:#fff;color:#123b2d;text-align:right;padding:10px 14px;font-size:27px;font-weight:800;margin-bottom:12px;outline:none}
+.bah-calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bah-calc-grid button{min-height:52px;border:0;border-radius:13px;background:#e5ece8;color:#17352c;font-size:19px;font-weight:800;box-shadow:0 2px 0 #cbd8d0}
+.bah-calc-grid button.fn{background:#d7e8dd;color:#0b3b2e}
+.bah-calc-grid button.op{background:#17634d;color:#fff}
+.bah-calc-grid button.eq{background:#e8b84c;color:#17352c}
+.bah-calc-grid button.clear{background:#f8e2df;color:#9b2929}
+.bah-calc-grid button:active{transform:scale(.96)}
+
 </style></head>
 <body>
 <header class="app-header"><div class="headrow"><img class="logo" src="logo.png" alt="বিল্ডিং অল হিসাব লোগো" onerror="this.onerror=null;this.src='assets/logo.png'"><div><div class="brand">বিল্ডিং অল হিসাব</div><div class="sub">রাজমিস্ত্রির কাজের হিসাব ও ইস্টিমেট</div><div class="maker">প্রস্তুতকারক: মোঃ মনিরুল ইসলাম · ০১৬৯০০৩৬৫০৩<br>মাটিরাঙা, খাগড়াছড়ি</div></div></div></header>
@@ -19,6 +36,24 @@
 <div id="ringPanel" class="hidden" style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px"><div class="subhead">৩. রিং / স্টিরাপের হিসাব</div><div class="field-grid"><div class="field"><label>রিং কত মিলি</label><select id="ringDia"><option value="8">৮ মিলি</option><option value="10">১০ মিলি</option><option value="12">১২ মিলি</option><option value="16">১৬ মিলি</option><option value="20">২০ মিলি</option></select></div><div class="field"><label>রিংয়ের স্পেসিং</label><div class="input-unit"><input id="ringSpacing" type="number" min="0" step="any" placeholder="যেমন ৬"><select id="ringSpacingUnit"><option value="inch">ইঞ্চি</option><option value="ft">ফুট</option><option value="cm">সেমি</option><option value="mm">মিলিমিটার</option></select></div></div></div><p class="small-help">রিংয়ের মাপ = প্রস্থ ও উচ্চতা থেকে দুই পাশে ১.৫ ইঞ্চি করে বাদ। চার বাহুর যোগফলের সঙ্গে ২ ইঞ্চি হুক যোগ হবে।</p></div></div>
 <div class="panel"><div class="subhead">৪. মসলা / রেশিও</div><div class="field-grid"><div class="field"><label>সিমেন্ট (অনুপাত)</label><input id="cementRatio" type="number" min="0" step="any" placeholder="সিমেন্টের অংশ"></div><div class="field"><label>বালু (অনুপাত)</label><input id="sandRatio" type="number" min="0" step="any" placeholder="বালুর অংশ"></div><div class="field" id="aggregateField"><label>কংক্রিট / খোয়া (অনুপাত)</label><input id="aggregateRatio" type="number" min="0" step="any" placeholder="কংক্রিটের অংশ"></div></div><p class="small-help">আপনার কাজের রেশিও অনুযায়ী ঘরগুলো পরিবর্তন করুন। প্লাস্টার ও গাঁথুনির জন্যও প্রয়োজনমতো অনুপাত লিখুন।</p></div>
 <div class="actions"><button class="btn primary" onclick="calculate()">হিসাব করুন</button><button class="btn secondary" onclick="resetForm()">রিসেট / ক্লিয়ার</button></div><div id="result" class="result hidden" aria-live="polite"></div><div class="notice">এটি প্রাথমিক ইস্টিমেট। সাইটের প্রকৃত ড্রয়িং, কভার, বেন্ড, অপচয় ও স্থানীয় কাজের নিয়ম অনুযায়ী পরিমাণ যাচাই করবেন।</div></section>
+
+<button id="bahCalcLaunch" type="button" aria-label="ক্যালকুলেটর খুলুন" title="ক্যালকুলেটর">⌗</button>
+<div id="bahCalcModal" role="dialog" aria-modal="true" aria-label="পপআপ ক্যালকুলেটর">
+ <div class="bah-calc">
+  <div class="bah-calc-head"><span>🧮 ক্যালকুলেটর</span><button class="bah-calc-close" id="bahCalcClose" type="button">×</button></div>
+  <input id="bahCalcDisplay" type="text" value="0" readonly aria-label="হিসাবের ফলাফল">
+  <div class="bah-calc-grid">
+   <button class="fn" data-calc="√">√</button><button class="fn" data-calc="x²">x²</button><button class="fn" data-calc="π">π</button><button class="fn" data-calc="%">%</button>
+   <button class="clear" data-calc="AC">AC</button><button class="clear" data-calc="C">C</button><button class="clear" data-calc="DEL">DEL</button><button class="op" data-calc="÷">÷</button>
+   <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="op" data-calc="×">×</button>
+   <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="op" data-calc="−">−</button>
+   <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="op" data-calc="+">+</button>
+   <button data-calc="00">00</button><button data-calc="0">0</button><button data-calc=".">.</button><button class="eq" data-calc="=">=</button>
+   <button data-calc="000">000</button><button data-calc="(">(</button><button data-calc=")">)</button><button class="op" data-calc="/">/</button>
+  </div>
+ </div>
+</div>
+
 </main>
 <footer class="footer"><strong>অ্যাপ মালিক: মোঃ মনিরুল ইসলাম</strong><br>জেলা: খাগড়াছড়ি · থানা/উপজেলা: মাটিরাঙা<br>জিমেইল: kmmonir2233@gmail.com<br>ফোন: ০১৬৯০০৩৬৫০৩<br><span class="tag">বিল্ডিং অল হিসাব</span></footer>
 <script>
@@ -118,5 +153,47 @@ function renderHistory(){let h=JSON.parse(localStorage.getItem('bah_history')||'
 function renderTotals(){let h=JSON.parse(localStorage.getItem('bah_history')||'[]');let t={bricks:0,cementBags:0,sandCft:0,concreteCft:0,rods:{8:0,10:0,12:0,16:0,20:0}};let counted=0;h.forEach(x=>{let m=x.materials;if(!m)return;counted++;t.bricks+=Number(m.bricks)||0;t.cementBags+=Number(m.cementBags)||0;t.sandCft+=Number(m.sandCft)||0;t.concreteCft+=Number(m.concreteCft)||0;Object.keys(t.rods).forEach(d=>t.rods[d]+=Number(m.rods&&m.rods[d])||0)});let old=h.length-counted;$('totalSummary').innerHTML=`<h3 style="margin-top:0;color:var(--green)">সংরক্ষিত সব হিসাবের মোট</h3><p class="small-help">মোট ${counted}টি নতুন হিসাব যোগ হয়েছে।</p><div class="result-grid"><div class="metric"><span>মোট ইট</span><strong>${fmt(t.bricks,0)} পিস</strong><span>${fmt(t.bricks/1000,3)} হাজার</span></div><div class="metric"><span>মোট সিমেন্ট</span><strong>${fmt(t.cementBags)} ব্যাগ</strong></div><div class="metric"><span>মোট বালু</span><strong>${fmt(t.sandCft)} ঘনফুট</strong></div><div class="metric"><span>মোট কংক্রিট / খোয়া</span><strong>${fmt(t.concreteCft)} ঘনফুট</strong></div>${[8,10,12,16,20].map(d=>`<div class="metric"><span>${d} মিমি রড</span><strong>${fmt(t.rods[d])} কেজি</strong></div>`).join('')}</div>${old?'<p class="notice" style="margin-top:12px">আগের '+old+'টি সংরক্ষিত হিসাবের উপকরণের আলাদা তথ্য ছিল না। নতুন করে হিসাব করে সংরক্ষণ করলে সেগুলো টোটালে যোগ হবে। পুরোনো হিসাব মুছে ফেলা হয়নি।</p>':''}`}
 function clearHistory(){if(confirm('সব সংরক্ষিত হিসাব ও টোটাল মুছে ফেলবেন?')){localStorage.removeItem('bah_history');renderHistory();renderTotals();toast('সব হিসাব ক্লিয়ার হয়েছে')}}
 function toast(msg){let el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2300)}
+
+/* Independent popup calculator */
+(()=>{
+ const modal=document.getElementById('bahCalcModal'),display=document.getElementById('bahCalcDisplay');
+ const launch=document.getElementById('bahCalcLaunch');let expr='',done=false;
+ const paint=()=>display.value=expr||'0';
+ const open=()=>{modal.classList.add('open');paint()};
+ const close=()=>modal.classList.remove('open');
+ launch.addEventListener('click',open);
+ document.getElementById('bahCalcClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ function evaluate(s){
+  const t=s.replace(/×/g,'*').replace(/[÷]/g,'/').replace(/[−]/g,'-').replace(/π/g,'3.141592653589793');
+  const tokens=t.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/%]/g)||[];let i=0;
+  function primary(){let v;if(tokens[i]==='+'){i++;return primary()}if(tokens[i]==='-'){i++;return -primary()}if(tokens[i]==='('){i++;v=add();if(tokens[i++]!==')')throw Error('বন্ধনী ঠিক নেই')}else{if(i>=tokens.length||!/^\d/.test(tokens[i])&&!/^\.\d/.test(tokens[i]))throw Error('ভুল হিসাব');v=Number(tokens[i++])}while(tokens[i]==='%'){v/=100;i++}return v}
+  function mul(){let v=primary();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],b=primary();v=op==='*'?v*b:v/b}return v}
+  function add(){let v=mul();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],b=mul();v=op==='+'?v+b:v-b}return v}
+  const result=add();if(i!==tokens.length||!Number.isFinite(result))throw Error('হিসাব করা যাচ্ছে না');return result;
+ }
+ function press(k){
+  if(k==='AC'){expr='';done=false;paint();return}
+  if(k==='C'){expr=expr.replace(/\d*\.?\d+$/,'');done=false;paint();return}
+  if(k==='DEL'){expr=expr.slice(0,-1);done=false;paint();return}
+  if(k==='='){try{expr=String(Number(evaluate(expr).toPrecision(12)));done=true}catch(e){display.value='ভুল হিসাব';expr='';done=true}return}
+  if(k==='√'||k==='x²'){try{let v=evaluate(expr);if(k==='√'&&v<0)throw Error();v=k==='√'?Math.sqrt(v):v*v;expr=String(Number(v.toPrecision(12)));done=false;paint()}catch(e){display.value='ভুল হিসাব';expr='';done=true}return}
+  if(k==='π'){if(done)expr='';expr+='π';done=false;paint();return}
+  if(done&&!['+','−','×','÷','/','%'].includes(k))expr='';
+  done=false;
+  if(k==='00'||k==='000')expr+=(expr?'':'0')+k;
+  else expr+=k;
+  paint();
+ }
+ document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>press(b.dataset.calc)));
+ document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape'){close();return}
+  if(e.key==='Enter'||e.key==='='){e.preventDefault();press('=');return}
+  if(e.key==='Backspace'){press('DEL');return}
+  if('0123456789.+-*/()%'.includes(e.key)){press(e.key==='*'?'×':e.key==='-'?'−':e.key==='/'?'÷':e.key)}
+ });
+})();
+
 init();
 </script></body></html>
