@@ -195,7 +195,7 @@ function toast(msg){let el=document.createElement('div');el.className='toast';el
    else expr='√('+expr+')';
    done=false;paint();return;
   }
-  if(k==='x²'){if(expr)expr='('+expr+')^2';done=false;paint();return}
+  if(k==='x²'){if(expr)expr+='^2';done=false;paint();return}
   if(k==='π'){if(done)expr='';expr+='π';done=false;paint();return}
   if(done&&!['+','−','×','÷','/','%'].includes(k))expr='';
   done=false;
