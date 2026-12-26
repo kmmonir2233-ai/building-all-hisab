@@ -157,36 +157,47 @@ function toast(msg){let el=document.createElement('div');el.className='toast';el
 /* Independent popup calculator */
 (()=>{
  const modal=document.getElementById('bahCalcModal'),display=document.getElementById('bahCalcDisplay');
- const launch=document.getElementById('bahCalcLaunch');let expr='',done=false,sqrtWhole=false;
- const paint=()=>display.value=(sqrtWhole?'√(':'')+(expr||'0')+(sqrtWhole?')':'');
+ const launch=document.getElementById('bahCalcLaunch');let expr='',done=false;
+ const paint=()=>display.value=expr||'0';
  const open=()=>{modal.classList.add('open');paint()};
  const close=()=>modal.classList.remove('open');
  launch.addEventListener('click',open);
  document.getElementById('bahCalcClose').addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close()});
- function evaluate(s){
-  const t=s.replace(/×/g,'*').replace(/[÷]/g,'/').replace(/[−]/g,'-').replace(/π/g,'3.141592653589793');
-  const tokens=t.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/%^]/g)||[];let i=0;
-  function primary(){let v;if(tokens[i]==='+'){i++;return primary()}if(tokens[i]==='-'){i++;return -primary()}if(tokens[i]==='('){i++;v=add();if(tokens[i++]!==')')throw Error('বন্ধনী ঠিক নেই')}else{if(i>=tokens.length||!/^\d/.test(tokens[i])&&!/^\.\d/.test(tokens[i]))throw Error('ভুল হিসাব');v=Number(tokens[i++])}while(tokens[i]==='%'){v/=100;i++}return v}
-  function power(){let v=primary();if(tokens[i]==='^'){i++;v=Math.pow(v,power())}return v}
-  function mul(){let v=power();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],b=power();v=op==='*'?v*b:v/b}return v}
-  function add(){let v=mul();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],b=mul();v=op==='+'?v+b:v-b}return v}
+ function evaluate(source){
+  let s=source.replace(/×/g,'*').replace(/[÷]/g,'/').replace(/[−]/g,'-').replace(/π/g,'3.141592653589793');
+  // Close a square-root group if the user started it with the √ key.
+  let opens=(s.match(/\(/g)||[]).length,closes=(s.match(/\)/g)||[]).length;
+  if(opens>closes)s+=')'.repeat(opens-closes);
+  const tokens=s.match(/(?:\d+\.?\d*|\.\d+)|√|[()+\-*/%^]/g)||[];let i=0;
+  function primary(){
+   if(tokens[i]==='√'){i++;if(tokens[i++]!=='(')throw Error('রুটের হিসাব ঠিক নেই');let n=add();if(tokens[i++]!==')'||n<0)throw Error('রুটের হিসাব ঠিক নেই');return Math.sqrt(n)}
+   if(tokens[i]==='+'){i++;return primary()}
+   if(tokens[i]==='-'){i++;return -primary()}
+   if(tokens[i]==='('){i++;let v=add();if(tokens[i++]!==')')throw Error('বন্ধনী ঠিক নেই');return v}
+   if(i>=tokens.length||!/^\d/.test(tokens[i])&&!/^\.\d/.test(tokens[i]))throw Error('ভুল হিসাব');
+   return Number(tokens[i++]);
+  }
+  function power(){let v=primary();if(tokens[i]==='^'){i++;v=Math.pow(v,power())}while(tokens[i]==='%'){v/=100;i++}return v}
+  function mul(){let v=power();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],n=power();v=op==='*'?v*n:v/n}return v}
+  function add(){let v=mul();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],n=mul();v=op==='+'?v+n:v-n}return v}
   const result=add();if(i!==tokens.length||!Number.isFinite(result))throw Error('হিসাব করা যাচ্ছে না');return result;
  }
  function fmt(v){if(!Number.isFinite(v))throw Error('ভুল হিসাব');return String(Number(v.toPrecision(12)))}
  function press(k){
-  if(k==='AC'){expr='';done=false;sqrtWhole=false;paint();return}
+  if(k==='AC'){expr='';done=false;paint();return}
   if(k==='C'){expr=expr.replace(/\d*\.?\d+$/,'');done=false;paint();return}
   if(k==='DEL'){expr=expr.slice(0,-1);done=false;paint();return}
-  if(k==='='){try{let v=evaluate(expr);if(sqrtWhole){if(v<0)throw Error();v=Math.sqrt(v)}expr=fmt(v);sqrtWhole=false;done=true;paint()}catch(e){display.value='ভুল হিসাব';expr='';sqrtWhole=false;done=true}return}
+  if(k==='='){try{expr=fmt(evaluate(expr));done=true;paint()}catch(e){display.value='ভুল হিসাব';expr='';done=true}return}
   if(k==='√'){
-   if(!expr){sqrtWhole=true;done=false;paint();return}
-   try{const v=evaluate(expr);if(v<0)throw Error();expr=fmt(Math.sqrt(v));sqrtWhole=false;done=false;paint()}
-   catch(e){display.value='ভুল হিসাব';expr='';sqrtWhole=false;done=true}return
+   if(done)expr='';
+   if(!expr)expr='√(';
+   else expr='√('+expr+')';
+   done=false;paint();return;
   }
-  if(k==='x²'){if(!expr)return;expr+='^2';done=false;paint();return}
-  if(k==='π'){if(done){expr='';sqrtWhole=false}expr+='π';done=false;paint();return}
-  if(done&&!['+','−','×','÷','/','%'].includes(k)){expr='';sqrtWhole=false}
+  if(k==='x²'){if(expr)expr='('+expr+')^2';done=false;paint();return}
+  if(k==='π'){if(done)expr='';expr+='π';done=false;paint();return}
+  if(done&&!['+','−','×','÷','/','%'].includes(k))expr='';
   done=false;
   if(k==='00'||k==='000')expr+=(expr?'':'0')+k;else expr+=k;
   paint();
